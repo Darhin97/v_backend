@@ -1,0 +1,29 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Derrick Ankrah",email = "darhin97@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi (>=0.124.0)",
+    "uvicorn (>=0.38.0,<0.39.0)",
+    "boto3 (==1.37.4)",
+    "pydantic-settings (>=2.12.0,<3.0.0)",
+    "pydantic (>=2.12.5,<3.0.0)",
+    "scalar-fastapi (>=1.5.0,<2.0.0)",
+    "boto3-stubs (==1.42.7)",
+    "sqlalchemy (>=2.0.45,<3.0.0)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)"
+]
+
+[project.optional-dependencies]
+dev = [
+    "black (>=25.12.0,<26.0.0)"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
