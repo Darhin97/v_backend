@@ -20,5 +20,5 @@ def get_current_user(access_token: str = Cookie(None)):
     if not access_token:
         raise HTTPException(status_code=400, detail="User not logged in!")
 
-    print(access_token)
+    # print(access_token)
     return _get_user_from_cognito(access_token)
