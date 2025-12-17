@@ -11,6 +11,9 @@ services:
       - DATABASE_URL=postgres://postgres:test123@db:5432/mydatabase
     volumes:
       - ./:/app
+    depends_on:
+      db:
+        condition: service_healthy
 
   db:
     image: postgres:15
@@ -23,6 +26,20 @@ services:
       - POSTGRES_PASSWORD=test123
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d mydatabase" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
 
 volumes:
   postgres_data:
+  redis_data:

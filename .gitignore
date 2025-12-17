@@ -14,6 +14,8 @@ env/
 .venv/
 
 *.excalidraw
+*.png
+
 
 CLAUDE.md
 info.txt
